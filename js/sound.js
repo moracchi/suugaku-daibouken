@@ -113,6 +113,108 @@
       playTone(1046.5, 0.45, 'triangle', 0.18, 0.36);  // 高いド
       playTone(783.99, 0.45, 'sine', 0.1, 0.36);
     },
+
+    /** コミカルなおなら音「ぷぅ〜っ！」 */
+    fart: function () {
+      if (!isEnabled()) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(64, now + 0.42);
+
+      // ぶるぶる感のLFO
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(28, now);
+      lfoGain.gain.setValueAtTime(26, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(420, now);
+      filter.frequency.exponentialRampToValueAtTime(190, now + 0.42);
+      filter.Q.setValueAtTime(4.5, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.03);
+      gain.gain.setValueAtTime(0.2, now + 0.26);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 0.48);
+      lfo.stop(now + 0.48);
+    },
+
+    /** 大爆発おなら音「ブボボボボッ！！」 */
+    fartBig: function () {
+      if (!isEnabled()) return;
+      const ctx = ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      // 3連のぶるぶるおなら
+      [0, 0.17, 0.34].forEach(function (offset, idx) {
+        const osc = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        const startT = now + offset;
+        const dur = idx === 2 ? 0.42 : 0.2;
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(135 - idx * 18, startT);
+        osc.frequency.exponentialRampToValueAtTime(52, startT + dur);
+
+        lfo.type = 'square';
+        lfo.frequency.setValueAtTime(24 + idx * 5, startT);
+        lfoGain.gain.setValueAtTime(32, startT);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(480, startT);
+        filter.frequency.exponentialRampToValueAtTime(160, startT + dur);
+        filter.Q.setValueAtTime(5, startT);
+
+        gain.gain.setValueAtTime(0.001, startT);
+        gain.gain.linearRampToValueAtTime(0.26, startT + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, startT + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startT);
+        lfo.start(startT);
+        osc.stop(startT + dur + 0.03);
+        lfo.stop(startT + dur + 0.03);
+      });
+    },
+
+    /** コミカルな「ぷりっ…ぽとん♪」うんち漏れ音 */
+    poop: function () {
+      if (!isEnabled()) return;
+      // ぷりっ（短いおなら風＋ぽよん＋ぽとん）
+      playTone(170, 0.12, 'sawtooth', 0.14, 0.0, 95);
+      playTone(340, 0.11, 'sine', 0.15, 0.12, 620);
+      playTone(260, 0.14, 'triangle', 0.16, 0.25, 160);
+    },
   };
 
   MathApp.Sound = Sound;

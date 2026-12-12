@@ -70,7 +70,8 @@
           eggCount = Math.min(12, eggCount + delta);
           MathApp.Sound.pop(eggCount % 6);
           if (eggCount === 10) {
-            helpers.setGuide('おっ、10こ になったけど パックは まだ まんたんじゃないね！ あと2こ いれてみよう！', 'explain', true);
+            if (helpers.triggerGag) helpers.triggerGag('fart', '💨 ぷぅ〜っ！たまごがゆれた！');
+            helpers.setGuide('ぷぅ〜っ！ おっと おならで たまごが ゆれたぞい！ 10こ になったけど パックは まだ まんたんじゃないね！ あと2こ いれてみよう！', 'explain', true);
           } else if (eggCount === 12) {
             MathApp.Sound.correct();
             helpers.setGuide(

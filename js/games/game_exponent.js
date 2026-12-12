@@ -11,8 +11,12 @@
   MathApp.GAMES.exponent = {
     mount: function (board, helpers) {
       let day = 1;
-      let itemEmoji = '🪙';
-      let itemUnit = 'まい';
+      const MODES = [
+        { emoji: '🪙', unit: 'まい', name: 'コイン', nextBtn: '🧱 ブロックに かえる' },
+        { emoji: '🧱', unit: 'こ', name: 'ブロック', nextBtn: '💩 ちびうんちに かえる！' },
+        { emoji: '💩', unit: 'こ', name: 'ちびうんち', nextBtn: '🪙 コインに かえる' },
+      ];
+      let modeIdx = 0;
       let waitingQuiz = false;
       let quizSolved = false;
       const history = [1]; // index 0 = 1日目(1枚)
@@ -22,6 +26,9 @@
       }
 
       function render() {
+        const curMode = MODES[modeIdx];
+        const itemEmoji = curMode.emoji;
+        const itemUnit = curMode.unit;
         const count = getCountForDay(day);
         const flatTotal = day * 10; // 比較用：毎日10枚ずつもらった場合の合計
 
@@ -65,11 +72,11 @@
           actionHtml =
             '<div class="prime-controls">' +
             '  <button id="btn-exp-double" class="big-btn btn-primary" type="button">✨ つぎの日へ！（×2 ばい！）</button>' +
-            '  <button id="btn-exp-switch" class="mg-btn" type="button">' + (itemEmoji === '🪙' ? '🧱 ブロックに かえる' : '🪙 コインに かえる') + '</button>' +
+            '  <button id="btn-exp-switch" class="mg-btn" type="button">' + curMode.nextBtn + '</button>' +
             '</div>';
         } else {
           actionHtml =
-            '<div class="mg-feedback is-good">どっかーん！！ 10にちめで 512' + itemUnit + '！！ まいにち10' + itemUnit + 'コース（100' + itemUnit + '）を ぶっちぎりで ぬいたよ！</div>' +
+            '<div class="mg-feedback is-good">どっかーん！！ 10にちめで ' + curMode.name + ' が 512' + itemUnit + '！！ まいにち10' + itemUnit + 'コース（100' + itemUnit + '）を ぶっちぎりで ぬいたよ！</div>' +
             '<div class="mg-clear-bar">' +
             '  <button id="btn-exp-finish" class="big-btn btn-primary" type="button">💰 2ばいパワー はっけん！ まとめへ ▶</button>' +
             '</div>';
@@ -90,7 +97,7 @@
           '    <div class="exp-bars">' + barsHtml + '</div>' +
           '  </div>' +
           '  <div class="exp-panel">' +
-          '    <div style="font-size:0.98rem;font-weight:900;color:#6e5240;">テーブルの うえの ' + (itemEmoji === '🪙' ? 'コイン' : 'ブロック') + '：</div>' +
+          '    <div style="font-size:0.98rem;font-weight:900;color:#6e5240;">テーブルの うえの ' + curMode.name + '：</div>' +
           '    <div class="exp-coins-visual">' + coinsHtml + '</div>' +
           '  </div>' +
           '</div>' +
@@ -113,13 +120,12 @@
         const btnSwitch = board.querySelector('#btn-exp-switch');
         if (btnSwitch) {
           btnSwitch.addEventListener('click', function () {
-            MathApp.Sound.tap();
-            if (itemEmoji === '🪙') {
-              itemEmoji = '🧱';
-              itemUnit = 'こ';
+            modeIdx = (modeIdx + 1) % MODES.length;
+            if (MODES[modeIdx].emoji === '💩') {
+              if (helpers.triggerGag) helpers.triggerGag('poop', 'ぷりっ！ちびうんちモード！');
+              helpers.setGuide('ぷりっ！ ちびうんちが 2ばいずつ ふえるモードに なったぞい！ もらしすぎに ちゅういじゃ！', 'smile', true);
             } else {
-              itemEmoji = '🪙';
-              itemUnit = 'まい';
+              MathApp.Sound.tap();
             }
             render();
           });
@@ -162,8 +168,8 @@
           MathApp.Sound.idea();
           helpers.setGuide('おおーっ！ 8にちめで 128！ まいにち10コースを いっきに ぬいたぞい！', 'idea', true);
         } else if (day === 10) {
-          MathApp.Sound.correct();
-          helpers.setGuide('どっかーん！！ 10にちめで 512！！ グラフが きゅうに びよーんと のびたね！ これが 2ばいの すごさじゃ！', 'smile', true);
+          if (helpers.triggerGag) helpers.triggerGag('fartBig', '💨 512ばい ブボボボッ！！');
+          helpers.setGuide('ブボボボッ！！ 10にちめで 512！！ おどろきすぎて だいばくはつ おならが でちゃったぞい！ これが 2ばいの すごさじゃ！', 'smile', true);
         }
         render();
       }

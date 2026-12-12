@@ -665,6 +665,131 @@ button:disabled {
   50% { transform: rotate(-3deg); }
 }
 
+/* おなら＆ぷりっ コミカルギャグ演出 */
+.char-slot.anim-fart img {
+  animation: charFartShake 0.65s ease;
+}
+
+.char-slot.anim-fart-big img {
+  animation: charFartRocket 0.9s ease;
+}
+
+.char-slot.anim-poop img {
+  animation: charPoopDrop 0.7s ease;
+}
+
+@keyframes charFartShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-8px, -4px) rotate(-5deg) scale(1.04, 0.95); }
+  30% { transform: translate(8px, -10px) rotate(5deg) scale(0.96, 1.06); }
+  45% { transform: translate(-6px, -6px) rotate(-4deg); }
+  65% { transform: translate(5px, -2px) rotate(3deg); }
+}
+
+@keyframes charFartRocket {
+  0% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-10px, 6px) scale(1.1, 0.88); }
+  45% { transform: translate(8px, -34px) rotate(-8deg) scale(0.95, 1.1); }
+  70% { transform: translate(-6px, -18px) rotate(6deg); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+@keyframes charPoopDrop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(8px) scale(1.08, 0.9); }
+  55% { transform: translateY(-14px) scale(0.96, 1.05); }
+}
+
+.screen.is-screen-shake {
+  animation: screenQuake 0.45s ease;
+}
+
+@keyframes screenQuake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 4px); }
+  40% { transform: translate(6px, -5px); }
+  60% { transform: translate(-5px, -3px); }
+  80% { transform: translate(4px, 3px); }
+}
+
+.gag-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.gag-fart-cloud {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 900;
+  color: #5c4b00;
+  background: radial-gradient(circle at 35% 35%, #f4ff9e 0%, #d5e86b 65%, #b5cc45 100%);
+  border: 4px solid #6b5a1e;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(74, 53, 40, 0.22);
+  animation: fartFloatOut 1.8s ease-out forwards;
+}
+
+.gag-fart-cloud.is-big {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  padding: 14px 26px;
+  background: radial-gradient(circle at 35% 35%, #fff59d 0%, #c8e655 60%, #98b82e 100%);
+  animation-duration: 2.2s;
+}
+
+@keyframes fartFloatOut {
+  0% { transform: translate(0, 0) scale(0.3) rotate(-8deg); opacity: 0; }
+  18% { transform: translate(18px, -16px) scale(1.15) rotate(6deg); opacity: 1; }
+  75% { transform: translate(62px, -68px) scale(1.05) rotate(-4deg); opacity: 0.95; }
+  100% { transform: translate(92px, -110px) scale(1.3) rotate(5deg); opacity: 0; }
+}
+
+.gag-poop-drop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  animation: poopPopFall 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gag-poop-emoji {
+  font-size: 3rem;
+  filter: drop-shadow(0 4px 6px rgba(74, 53, 40, 0.28));
+}
+
+.gag-poop-word {
+  padding: 4px 12px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #6b3e1b;
+  background: #fff2cc;
+  border: 3px solid #8c5a2b;
+  border-radius: 999px;
+}
+
+@keyframes poopPopFall {
+  0% { transform: translateY(-40px) scale(0.3) rotate(-18deg); opacity: 0; }
+  22% { transform: translateY(18px) scale(1.2, 0.82) rotate(6deg); opacity: 1; }
+  38% { transform: translateY(-6px) scale(0.95, 1.08) rotate(-3deg); opacity: 1; }
+  55% { transform: translateY(10px) scale(1) rotate(0deg); opacity: 1; }
+  85% { transform: translateY(10px) scale(1); opacity: 1; }
+  100% { transform: translateY(24px) scale(0.7); opacity: 0; }
+}
+
+/* うんち博士タップ可能ヒント用 */
+.title-char-right,
+#char-slot-hakase {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .emo-badge {
   position: absolute;
   top: 8%;

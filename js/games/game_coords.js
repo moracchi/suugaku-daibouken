@@ -18,6 +18,7 @@
     mount: function (board, helpers) {
       let missionIdx = 0;
       const dugSet = new Set();
+      const poopDugSet = new Set(); // ハズレマスで発見した博士のちびうんち
       const foundMap = {}; // "x,y" -> treasure
       let allDone = false;
 
@@ -37,6 +38,9 @@
             if (found) {
               cls += ' is-treasure';
               inner = found.icon;
+            } else if (poopDugSet.has(key)) {
+              cls += ' is-dug';
+              inner = '💩';
             } else if (dug) {
               cls += ' is-dug';
               inner = '🕳️';
@@ -114,17 +118,27 @@
               }
             } else {
               dugSet.add(key);
-              MathApp.Sound.tryAgain();
               const dirHints = [];
               if (x < cur.x) dirHints.push('もっと みぎ');
               else if (x > cur.x) dirHints.push('もっと ひだり');
               if (y < cur.y) dirHints.push('もっと うえ');
               else if (y > cur.y) dirHints.push('もっと した');
 
-              const msg =
-                'そこは（' + x + ', ' + y + '）だよ！ たからは「' + dirHints.join('、') + '」に あるよ！';
-              helpers.setGuide(msg, 'explain', true);
-              render(msg, 'try');
+              // ハズレマスの一部から博士のもらした「ちびうんち」が出てくる爆笑ギミック
+              if ((x + y) % 2 === 1) {
+                poopDugSet.add(key);
+                if (helpers.triggerGag) helpers.triggerGag('poop', 'ぷりっ！はかせの ちびうんち！');
+                const poopMsg =
+                  'うわっ！（' + x + ', ' + y + '）から はかせの ちびうんち💩が でてきた！ たからは「' + dirHints.join('、') + '」だよ！';
+                helpers.setGuide('あちゃー！ わしが さっき もらした ちびうんちじゃ！ たからは ' + dirHints.join('、') + ' に あるぞい！', 'smile', true);
+                render(poopMsg, 'try');
+              } else {
+                MathApp.Sound.tryAgain();
+                const msg =
+                  'そこは（' + x + ', ' + y + '）だよ！ たからは「' + dirHints.join('、') + '」に あるよ！';
+                helpers.setGuide(msg, 'explain', true);
+                render(msg, 'try');
+              }
             }
           });
         });

@@ -160,8 +160,9 @@
           if (state.foundPrimes.size >= PRIMES_UP_TO_20.length) {
             state.phase = 'done';
             MathApp.Sound.idea();
-            setFeedback('やったー！！ 2・3・5・7・11・13・17・19 の そすうを ぜんぶ みつけたよ！', 'good');
-            helpers.setGuide('大せいかいじゃー！！ 20までの そすう 8こを ぜんぶ みつけたぞい！', 'smile', true);
+            if (helpers.triggerGag) helpers.triggerGag('poop', 'ぷりっ！うれしすぎた！');
+            setFeedback('やったー！！ そすうを ぜんぶ みつけたよ！ はかせも うれしすぎて ぷりっ💩！', 'good');
+            helpers.setGuide('大せいかいじゃー！！ あっ、よろこびすぎて ちびうんちが ぷりっと もれちゃったぞい！ ガハハ！', 'smile', true);
             clearBar.classList.remove('is-hidden');
           } else {
             const left = PRIMES_UP_TO_20.length - state.foundPrimes.size;

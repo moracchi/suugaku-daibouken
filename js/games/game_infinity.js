@@ -94,12 +94,13 @@
           helpers.setGuide('すごいぞい！ つぎは「×10」ボタンを なんかいも おして、1おくを こえてみよう！', 'cheer', true);
         } else if (stage === 2 && current >= BigInt(100000000)) {
           stage = 3;
-          MathApp.Sound.idea();
+          if (helpers.triggerGag) helpers.triggerGag('fartBig', '💨 おならジェット全開！！');
+          rocketEl.textContent = '🚀💨';
           missionEl.textContent = 'さいごの ミッション：ここから「＋1」をおしてみよう！';
           feedbackEl.className = 'mg-feedback is-good';
-          feedbackEl.textContent = 'うわー！ 1おくを こえた！！ でも、まだ「＋1」ボタンを おせるかな？';
+          feedbackEl.textContent = 'ブボボボッ！！ おならジェットで 1おくを とっぱ！！ でも、まだ「＋1」おせるかな？';
           helpers.setGuide(
-            'おおーっ！ 1おくを こえたぞい！ じゃあ ためしに みどりの「＋1」ボタンを おしてみよう！',
+            'ブボボボッ！ わしの おならジェットで 1おくを こえたぞい！ じゃあ ためしに みどりの「＋1」ボタンを おしてみよう！',
             'idea',
             true
           );

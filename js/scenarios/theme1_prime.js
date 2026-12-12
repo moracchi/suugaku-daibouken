@@ -94,10 +94,24 @@
         text: 'そう！ 1と じぶんでしか われない とくべつな かずを「<ruby>素数<rt>そすう</rt></ruby>（そすう）」って よぶんじゃよ！',
       },
       {
+        speaker: 'hakase',
+        kenchan: 'surprise',
+        hakase: 'cheer',
+        gag: 'fart',
+        gagWord: '💨 ぷっぷぅ〜っ！',
+        text: 'んぐぐっ！ 7を わけようと ちからを いれすぎたら…… ぷっぷぅ〜っ！！',
+      },
+      {
         speaker: 'kenchan',
         kenchan: 'happy',
         hakase: 'smile',
-        text: 'そすう！ なんだか ひとりで がんばる かっこいい ヒーローみたいだね！',
+        text: 'うわーっ！ はかせ、いま おなら したでしょー！！ くさっ！ あははは！',
+      },
+      {
+        speaker: 'hakase',
+        kenchan: 'happy',
+        hakase: 'smile',
+        text: 'おっと しつれい！ でものう、わしの おならも わけられないから「そすうおなら」じゃよ、ガハハ！',
       },
       {
         speaker: 'hakase',

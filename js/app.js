@@ -27,6 +27,97 @@
     currentGuideText: '',
   };
 
+  /** 画面全体で使い回すギャグエフェクト用オーバーレイを取得 */
+  function getGagLayer() {
+    let layer = $('gag-fx-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.id = 'gag-fx-layer';
+      layer.className = 'gag-fx-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+
+  /**
+   * おなら・大おなら・ちびうんち漏れのコミカル演出を発動する
+   * @param {'fart'|'fartBig'|'poop'} kind ギャグの種類
+   * @param {string} [customWord] 吹き出しの文字（省略時はデフォルト）
+   */
+  function triggerGag(kind, customWord) {
+    const layer = getGagLayer();
+    const hakSlot = $('char-slot-hakase');
+    const activeScreen = document.querySelector('.screen.is-active');
+
+    if (hakSlot && appState.currentScreen === 'story') {
+      ['anim-fart', 'anim-fart-big', 'anim-poop'].forEach(function (c) {
+        hakSlot.classList.remove(c);
+      });
+      void hakSlot.offsetWidth;
+      if (kind === 'fart') hakSlot.classList.add('anim-fart');
+      else if (kind === 'fartBig') hakSlot.classList.add('anim-fart-big');
+      else if (kind === 'poop') hakSlot.classList.add('anim-poop');
+    }
+
+    if (kind === 'fart' || kind === 'fartBig') {
+      if (kind === 'fartBig') {
+        MathApp.Sound.fartBig();
+        if (activeScreen) {
+          activeScreen.classList.remove('is-screen-shake');
+          void activeScreen.offsetWidth;
+          activeScreen.classList.add('is-screen-shake');
+          setTimeout(function () {
+            activeScreen.classList.remove('is-screen-shake');
+          }, 500);
+        }
+      } else {
+        MathApp.Sound.fart();
+      }
+
+      const cloud = document.createElement('div');
+      cloud.className = 'gag-fart-cloud' + (kind === 'fartBig' ? ' is-big' : '');
+      const word = customWord || (kind === 'fartBig' ? '💨 ブボボボッ！！' : '💨 ぷぅ〜っ！');
+      cloud.textContent = word;
+      cloud.style.right = '14%';
+      cloud.style.bottom = appState.currentScreen === 'story' ? '34%' : '26%';
+      layer.appendChild(cloud);
+
+      if (kind === 'fartBig') {
+        // 追加のもくもく雲
+        const cloud2 = document.createElement('div');
+        cloud2.className = 'gag-fart-cloud';
+        cloud2.textContent = '💨 ぷっぷぅ〜！';
+        cloud2.style.right = '24%';
+        cloud2.style.bottom = '42%';
+        cloud2.style.animationDelay = '0.18s';
+        layer.appendChild(cloud2);
+        setTimeout(function () {
+          if (cloud2.parentNode) cloud2.parentNode.removeChild(cloud2);
+        }, 2300);
+      }
+
+      setTimeout(function () {
+        if (cloud.parentNode) cloud.parentNode.removeChild(cloud);
+      }, 2300);
+    } else if (kind === 'poop') {
+      MathApp.Sound.poop();
+      const drop = document.createElement('div');
+      drop.className = 'gag-poop-drop';
+      drop.style.right = '18%';
+      drop.style.bottom = appState.currentScreen === 'story' ? '26%' : '18%';
+      drop.innerHTML =
+        '<span class="gag-poop-emoji">💩</span>' +
+        '<span class="gag-poop-word">' + (customWord || 'ぷりっ♪') + '</span>';
+      layer.appendChild(drop);
+      setTimeout(function () {
+        if (drop.parentNode) drop.parentNode.removeChild(drop);
+      }, 2200);
+    }
+  }
+
+  MathApp.triggerGag = triggerGag;
+
   /* ==================== 画面切り替え ==================== */
   function showScreen(name) {
     MathApp.Speech.stop();
@@ -277,8 +368,10 @@
 
     $('dialog-text').innerHTML = step.text;
 
-    // 効果音（ひらめき・びっくり）
-    if (step.sfx && MathApp.Sound[step.sfx]) {
+    // 効果音（ひらめき・びっくり）およびギャグ演出（おなら・ぷりっ）
+    if (step.gag) {
+      triggerGag(step.gag, step.gagWord);
+    } else if (step.sfx && MathApp.Sound[step.sfx]) {
       MathApp.Sound[step.sfx]();
     }
 
@@ -418,6 +511,10 @@
       /** ヒントボタン押下時のコールバックを設定 */
       setHintHandler: function (fn) {
         appState.currentHintHandler = fn;
+      },
+      /** おなら・ぷりっなどのコミカルギャグ演出を発動 */
+      triggerGag: function (kind, word) {
+        triggerGag(kind, word);
       },
       /** ミニゲームクリア時に呼び出す */
       onClear: function () {
@@ -667,6 +764,25 @@
       MathApp.Sound.tap();
       openMapScreen();
     });
+
+    // お楽しみイースターエッグ：うんち博士をタップすると「ぷぅ〜っ！」「ぷりっ！」と反応！
+    let hakaseTapCount = 0;
+    const handleHakasePoke = function () {
+      MathApp.Sound.unlock();
+      MathApp.Speech.unlock();
+      hakaseTapCount += 1;
+      if (hakaseTapCount % 3 === 0) {
+        triggerGag('poop', 'ぷりっ！もれちゃった！');
+      } else if (hakaseTapCount % 5 === 0) {
+        triggerGag('fartBig', '💨 ブボボボッ！！');
+      } else {
+        triggerGag('fart', '💨 ぷぅ〜っ！くすぐったいぞい！');
+      }
+    };
+    const titleHakase = document.querySelector('.title-char-right');
+    if (titleHakase) titleHakase.addEventListener('click', handleHakasePoke);
+    const storyHakase = $('char-slot-hakase');
+    if (storyHakase) storyHakase.addEventListener('click', handleHakasePoke);
   }
 
   document.addEventListener('DOMContentLoaded', function () {

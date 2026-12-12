@@ -101,8 +101,14 @@
             if (val === q.answer) {
               answered = true;
               solvedFlowers.push(q.flower + ' (' + q.answer + ')');
-              MathApp.Sound.correct();
-              helpers.setGuide('ピンポーン！ ' + a + ' たす ' + b + ' は ' + q.answer + ' じゃ！ ' + q.fact, 'smile', true);
+              if (qIdx === QUESTIONS.length - 1) {
+                solvedFlowers.push('💩(えいよう)');
+                if (helpers.triggerGag) helpers.triggerGag('poop', 'ぷりっ！おはなの えいよう♪');
+                helpers.setGuide('ピンポーン！ ' + a + ' たす ' + b + ' は ' + q.answer + ' じゃ！ あっ、うれしくて おはなに ちびうんちの えいようを あげちゃったぞい！', 'smile', true);
+              } else {
+                MathApp.Sound.correct();
+                helpers.setGuide('ピンポーン！ ' + a + ' たす ' + b + ' は ' + q.answer + ' じゃ！ ' + q.fact, 'smile', true);
+              }
               renderQuestion();
             } else {
               MathApp.Sound.tryAgain();

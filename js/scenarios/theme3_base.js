@@ -76,9 +76,23 @@
       },
       {
         speaker: 'hakase',
+        kenchan: 'surprise',
+        hakase: 'normal',
+        gag: 'poop',
+        gagWord: 'ぷりっ！ぽとん♪',
+        text: 'おっと、たまごの はなしを してたら おなかが ぎゅるる…… ぷりっ！ あわわ、ちびうんちが 1こ もれちゃった！',
+      },
+      {
+        speaker: 'kenchan',
+        kenchan: 'happy',
+        hakase: 'smile',
+        text: 'うわーっ！ たまごパックに うんちを いれちゃ ダメだよはかせー！ あははは！',
+      },
+      {
+        speaker: 'hakase',
         kenchan: 'normal',
         hakase: 'explain',
-        text: 'しかも！ コンピュータや ゲームきは、スイッチの オン（1）と オフ（0）だけの「2しんほう」で かぞえているんじゃ！',
+        text: 'ははは、ちびうんちは しまっておくぞい！ しかも、コンピュータは スイッチの オン（1）と オフ（0）だけの「2しんほう」で かぞえているんじゃ！',
       },
       {
         speaker: 'kenchan',

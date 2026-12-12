@@ -97,7 +97,11 @@
               );
             } else {
               step = 'reveal';
-              MathApp.Sound.magic();
+              if (helpers.triggerGag) {
+                helpers.triggerGag('fart', '💨 ちちんぷい…ぷぅ〜っ！');
+              } else {
+                MathApp.Sound.magic();
+              }
               render();
             }
           };

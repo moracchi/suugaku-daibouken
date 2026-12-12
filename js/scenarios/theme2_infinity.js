@@ -84,14 +84,28 @@
       {
         speaker: 'kenchan',
         kenchan: 'happy',
-        hakase: 'smile',
+        hakase: 'normal',
         text: 'わあー！ ぼく、すうじロケットで うちゅうの ずっと さきまで とんでみたい！',
+      },
+      {
+        speaker: 'hakase',
+        kenchan: 'surprise',
+        hakase: 'cheer',
+        gag: 'fartBig',
+        gagWord: '💨 ブボボボボッ！！',
+        text: 'まかせろい！ うちゅうロケットの ひみつの ねんりょうは…わしの むげんおならじゃー！ ブボボボボッ！！',
+      },
+      {
+        speaker: 'kenchan',
+        kenchan: 'happy',
+        hakase: 'smile',
+        text: 'ぎゃははは！！ おならジェットで うちゅうまで とぶの！？ さいこうすぎるよ はかせ！',
       },
       {
         speaker: 'hakase',
         kenchan: 'happy',
         hakase: 'cheer',
-        text: 'よし！ もっと おおきい かずを つくる ロケットマシンで、むげんの せかいへ しゅっぱつじゃ！',
+        text: 'よし！ もっと おおきい かずを つくる おならロケットマシンで、むげんの せかいへ しゅっぱつじゃ！',
       },
     ],
   };

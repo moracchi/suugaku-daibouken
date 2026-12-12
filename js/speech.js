@@ -103,7 +103,7 @@
     // 残りのHTMLタグを除去
     cleaned = cleaned.replace(/<[^>]+>/g, '');
     // 絵文字・装飾記号など読み上げに不要な記号を整理
-    cleaned = cleaned.replace(/[✨🌟⭐💡🎉🎊🚀🗺️🎒👑🧭🌱🔢∞🕰️🌻💰🎩💎🔍▶◀🔊🔇🔁⏹️]/g, '');
+    cleaned = cleaned.replace(/[✨🌟⭐💡🎉🎊🚀🗺️🎒👑🧭🌱🔢∞🕰️🌻💰🎩💎🔍▶◀🔊🔇🔁⏹️💨💩🥚🧱🕳️🌿🌷🌸🌼🏆]/g, '');
     // 記号の読み上げ調整
     cleaned = cleaned.replace(/×/g, 'かける');
     cleaned = cleaned.replace(/÷/g, 'わる');

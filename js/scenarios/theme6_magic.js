@@ -71,9 +71,23 @@
       },
       {
         speaker: 'hakase',
+        kenchan: 'surprise',
+        hakase: 'cheer',
+        gag: 'poop',
+        gagWord: 'ぷりっ！！（あわわ）',
+        text: 'よ〜し、まほうを かけるぞい！ せーの、ちちんぷいぷい…… ぷりっ！！ あわわわ、うんちが もれちゃった！！',
+      },
+      {
+        speaker: 'kenchan',
+        kenchan: 'happy',
+        hakase: 'smile',
+        text: 'あはははは！！ はかせ、マジックの まえに ステージの うえで もらさないでよー！！',
+      },
+      {
+        speaker: 'hakase',
         kenchan: 'happy',
         hakase: 'cheer',
-        text: 'よし！ まずは けんちゃん、1〜15の なかから すきな かずを 1つ こころに きめてね。<br />マジックショーの はじまりじゃー！',
+        text: 'し、しつれい！ これも まほうの えんしゅつじゃ！（あせ） さあ、1〜15から すきな かずを 1つ きめて マジックショー スタートじゃ！',
       },
     ],
   };
