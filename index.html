@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>けんちゃんとうんち博士の すうがく大冒険</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- ==================== 1. タイトル画面 ==================== -->
+    <section id="screen-title" class="screen is-active" aria-label="タイトル画面">
+      <div class="screen-bg" style="background-image: url('assets/images/backgrounds/bg_lab.jpg');"></div>
+      <div class="title-overlay"></div>
+
+      <div class="title-top-bar">
+        <button id="btn-title-voice" class="pill-toggle" type="button" aria-label="おんせい切り替え">
+          🔊 おんせい：ON
+        </button>
+        <button id="btn-title-se" class="pill-toggle" type="button" aria-label="こうかおん切り替え">
+          🎵 おと：ON
+        </button>
+      </div>
+
+      <div class="title-stage">
+        <div class="title-header">
+          <div class="title-ribbon">✨ ふしぎ！やってみたい！わかった！ ✨</div>
+          <h1 class="app-title">
+            <span class="title-sub">けんちゃんと うんち<ruby>博士<rt>はかせ</rt></ruby>の</span>
+            <span class="title-main">すうがく<ruby>大冒険<rt>だいぼうけん</rt></ruby></span>
+          </h1>
+        </div>
+
+        <div class="title-hero-row">
+          <div class="title-char title-char-left">
+            <img src="assets/images/characters/kenchan_happy.png" alt="けんちゃん" />
+          </div>
+
+          <div class="title-menu-card">
+            <button id="btn-start-new" class="big-btn btn-primary" type="button">
+              <span class="btn-icon">▶</span>
+              <span class="btn-label">はじめる</span>
+            </button>
+
+            <button id="btn-continue" class="big-btn btn-secondary" type="button" disabled>
+              <span class="btn-icon">📖</span>
+              <span class="btn-label-group">
+                <span class="btn-label">つづきから</span>
+                <span id="continue-subtext" class="btn-sub">まだ きろくがないよ</span>
+              </span>
+            </button>
+
+            <button id="btn-open-map" class="big-btn btn-accent" type="button">
+              <span class="btn-icon">🗺️</span>
+              <span class="btn-label">テーマを えらぶ</span>
+            </button>
+
+            <div id="title-progress-pill" class="title-progress-pill">
+              🌟 ひらめきシール：0 / 7
+            </div>
+          </div>
+
+          <div class="title-char title-char-right">
+            <img src="assets/images/characters/hakase_smile.png" alt="うんち博士" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. テーマ選択画面（ぼうけんマップ） ==================== -->
+    <section id="screen-map" class="screen" aria-label="テーマ選択画面">
+      <div class="screen-bg" style="background-image: url('assets/images/backgrounds/bg_lab.jpg');"></div>
+      <div class="map-overlay"></div>
+
+      <header class="top-hud">
+        <div class="hud-left">
+          <button id="btn-map-to-title" class="hud-btn" type="button">🏠 タイトル</button>
+          <h2 class="hud-title">🗺️ ぼうけんマップ</h2>
+        </div>
+        <div class="hud-right">
+          <div id="map-badge-chip" class="badge-chip">🎒 ぼうけん スタート！</div>
+          <button id="btn-open-stickers" class="hud-btn hud-btn-gold" type="button">
+            🌟 シールちょう (<span id="map-sticker-count">0</span>/7)
+          </button>
+        </div>
+      </header>
+
+      <main class="map-body">
+        <div class="map-guide-banner">
+          <img class="mini-avatar" src="assets/images/characters/hakase_normal.png" alt="うんち博士" />
+          <p id="map-guide-text" class="map-guide-text">
+            あそびたい テーマを タップしてね！ 7つの すうがくの ふしぎを ぼうけんしよう！
+          </p>
+        </div>
+
+        <div id="theme-grid" class="theme-grid" role="list">
+          <!-- JSで7枚のテーマカードを自動生成 -->
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== 3. 会話画面 ==================== -->
+    <section id="screen-story" class="screen" aria-label="会話画面">
+      <div id="story-bg" class="screen-bg"></div>
+      <div class="story-vignette"></div>
+
+      <header class="top-hud">
+        <div class="hud-left">
+          <button id="btn-story-to-map" class="hud-btn" type="button">🗺️ マップへ</button>
+          <div id="story-theme-badge" class="theme-pill">1. そすう</div>
+          <div id="story-progress" class="story-progress-dots" aria-label="お話の進行度"></div>
+        </div>
+        <div class="hud-right voice-controls">
+          <button id="btn-voice-toggle" class="hud-btn" type="button" title="音声オンオフ">🔊 おんせい</button>
+          <button id="btn-voice-replay" class="hud-btn" type="button" title="もう一度聞く">🔁 もういちど</button>
+          <button id="btn-voice-stop" class="hud-btn" type="button" title="読み上げを止める">⏹️ とめる</button>
+        </div>
+      </header>
+
+      <div class="story-stage">
+        <!-- 立ち絵ステージ -->
+        <div class="characters-layer">
+          <div id="char-slot-kenchan" class="char-slot char-left">
+            <div id="emo-kenchan" class="emo-badge" aria-hidden="true"></div>
+            <img id="img-kenchan" src="assets/images/characters/kenchan_normal.png" alt="けんちゃん" />
+          </div>
+          <div id="char-slot-hakase" class="char-slot char-right">
+            <div id="emo-hakase" class="emo-badge" aria-hidden="true"></div>
+            <img id="img-hakase" src="assets/images/characters/hakase_normal.png" alt="うんち博士" />
+          </div>
+        </div>
+
+        <!-- 選択肢エリア（選択肢のあるシーンのみ表示） -->
+        <div id="story-choices" class="choices-container is-hidden" role="group" aria-label="選択肢"></div>
+
+        <!-- セリフ吹き出しボックス -->
+        <div class="dialog-wrap">
+          <div id="dialog-box" class="dialog-box">
+            <div class="dialog-header-row">
+              <div id="speaker-badge" class="speaker-badge speaker-kenchan">けんちゃん</div>
+              <div id="speaking-indicator" class="speaking-indicator is-hidden">🔊 よみあげちゅう…</div>
+            </div>
+            <p id="dialog-text" class="dialog-text"></p>
+            <div class="dialog-actions">
+              <button id="btn-story-prev" class="dialog-nav-btn btn-prev" type="button">◀ もどる</button>
+              <button id="btn-story-skip-game" class="dialog-nav-btn btn-skip-game" type="button">🎮 ミニゲームへ</button>
+              <button id="btn-story-next" class="dialog-nav-btn btn-next" type="button">つぎへ ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ミニゲーム画面 ==================== -->
+    <section id="screen-game" class="screen" aria-label="ミニゲーム画面">
+      <div id="game-bg" class="screen-bg"></div>
+      <div class="game-overlay"></div>
+
+      <header class="top-hud">
+        <div class="hud-left">
+          <button id="btn-game-to-map" class="hud-btn" type="button">🗺️ マップへ</button>
+          <button id="btn-game-to-story" class="hud-btn" type="button">📖 おはなしへ</button>
+          <div id="game-theme-badge" class="theme-pill">ミニゲーム</div>
+        </div>
+        <div class="hud-right voice-controls">
+          <button id="btn-game-voice-toggle" class="hud-btn" type="button">🔊 おんせい</button>
+          <button id="btn-game-replay" class="hud-btn" type="button">🔁 もういちど</button>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <!-- 博士のガイドバー -->
+        <div class="game-guide-bar">
+          <img id="game-hakase-img" class="game-guide-avatar" src="assets/images/characters/hakase_explain.png" alt="うんち博士" />
+          <div class="game-guide-bubble">
+            <p id="game-guide-text" class="game-guide-text">ミニゲームに ちょうせんしよう！</p>
+          </div>
+          <button id="btn-game-hint" class="hint-btn" type="button">💡 ヒント</button>
+        </div>
+
+        <!-- 各テーマ専用のミニゲーム描画領域 -->
+        <div id="game-board" class="game-board"></div>
+      </main>
+    </section>
+
+    <!-- ==================== 5. まとめ画面 ==================== -->
+    <section id="screen-summary" class="screen" aria-label="まとめ画面">
+      <div id="summary-bg" class="screen-bg"></div>
+      <div class="summary-overlay"></div>
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+      <div class="summary-container">
+        <div class="summary-header">
+          <div class="clear-ribbon">🎉 クリア おめでとう！！ 🎉</div>
+          <h2 id="summary-title" class="summary-title">きょうの はっけん</h2>
+        </div>
+
+        <div class="summary-content-row">
+          <div class="summary-char-col">
+            <img src="assets/images/characters/kenchan_happy.png" alt="よろこぶけんちゃん" class="summary-char-img" />
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-reward-row">
+              <div id="summary-sticker-box" class="sticker-showcase"></div>
+              <div class="reward-texts">
+                <span class="reward-tag">✨ ひらめきシール ゲット！</span>
+                <h3 id="summary-sticker-name" class="reward-name">そすうの ひらめきシール</h3>
+                <div id="summary-badge-note" class="reward-badge-note"></div>
+              </div>
+            </div>
+
+            <div class="summary-points-box">
+              <h4 class="points-heading">📝 きょうの ポイント</h4>
+              <ul id="summary-points-list" class="points-list"></ul>
+            </div>
+
+            <div class="summary-actions">
+              <button id="btn-summary-next" class="big-btn btn-primary" type="button">つぎの テーマへ ▶</button>
+              <button id="btn-summary-replay-game" class="big-btn btn-secondary" type="button">🎮 もういちど あそぶ</button>
+              <button id="btn-summary-map" class="big-btn btn-accent" type="button">🗺️ マップに もどる</button>
+            </div>
+          </div>
+
+          <div class="summary-char-col">
+            <img src="assets/images/characters/hakase_smile.png" alt="笑顔のうんち博士" class="summary-char-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== シールちょう＆バッジ モーダル ==================== -->
+    <div id="modal-stickers" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="ひらめきシールちょう">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>🌟 ひらめきシールちょう ＆ はかせバッジ</h3>
+          <button id="btn-close-stickers" class="modal-close-btn" type="button" aria-label="とじる">✕</button>
+        </div>
+        <div id="modal-badge-banner" class="modal-badge-banner"></div>
+        <div id="modal-sticker-grid" class="modal-sticker-grid"></div>
+        <div class="modal-footer">
+          <button id="btn-reset-save" class="text-danger-btn" type="button">きろくを さいしょからにする</button>
+          <button id="btn-close-stickers-bottom" class="hud-btn hud-btn-primary" type="button">とじる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 基盤モジュール -->
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/themes.js"></script>
+
+  <!-- 7テーマ分の会話シナリオ -->
+  <script src="js/scenarios/theme1_prime.js"></script>
+  <script src="js/scenarios/theme2_infinity.js"></script>
+  <script src="js/scenarios/theme3_base.js"></script>
+  <script src="js/scenarios/theme4_fibonacci.js"></script>
+  <script src="js/scenarios/theme5_exponent.js"></script>
+  <script src="js/scenarios/theme6_magic.js"></script>
+  <script src="js/scenarios/theme7_coords.js"></script>
+
+  <!-- 7テーマ分のミニゲーム -->
+  <script src="js/games/game_prime.js"></script>
+  <script src="js/games/game_infinity.js"></script>
+  <script src="js/games/game_base.js"></script>
+  <script src="js/games/game_fibonacci.js"></script>
+  <script src="js/games/game_exponent.js"></script>
+  <script src="js/games/game_magic.js"></script>
+  <script src="js/games/game_coords.js"></script>
+
+  <!-- メインコントローラー -->
+  <script src="js/app.js"></script>
+</body>
+</html>
